@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nagdilaab Bites — Flavor Without the Price Tag</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Lato:wght@300;400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --yellow: #F5C518;
+    --orange: #E8651A;
+    --brown: #6B3A1F;
+    --olive: #6B7A2A;
+    --cream: #FDF6E3;
+    --dark: #2C1A0E;
+    --light-olive: #A8B85A;
+    --warm-white: #FFFBF2;
+    --orange-light: #FDEBD0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--warm-white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 999;
+    background: var(--brown);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 68px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .nav-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.7rem;
+    color: var(--yellow);
+    letter-spacing: 1px;
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--yellow); }
+
+  .nav-cta {
+    background: var(--orange);
+    color: #fff !important;
+    padding: 8px 20px;
+    border-radius: 30px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--yellow) !important; color: var(--dark) !important; }
+
+  /* hamburger */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--cream); border-radius: 2px; }
+
+  /* ─── HERO ─── */
+  #home {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--brown) 0%, #3D1C08 50%, var(--olive) 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding-top: 68px;
+  }
+
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 20% 80%, rgba(245,197,24,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(232,101,26,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(107,122,42,0.08) 0%, transparent 70%);
+  }
+
+  .floating-emoji {
+    position: absolute; font-size: 3rem; opacity: 0.12;
+    animation: floatUp 8s ease-in-out infinite;
+  }
+  .floating-emoji:nth-child(2) { top: 15%; left: 8%; animation-delay: 0s; }
+  .floating-emoji:nth-child(3) { top: 60%; right: 10%; animation-delay: 2s; }
+  .floating-emoji:nth-child(4) { top: 30%; right: 20%; font-size: 2rem; animation-delay: 4s; }
+  .floating-emoji:nth-child(5) { bottom: 20%; left: 15%; font-size: 2.5rem; animation-delay: 1s; }
+
+  @keyframes floatUp {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  .hero-content {
+    text-align: center; z-index: 2; padding: 2rem;
+    animation: fadeInUp 1s ease forwards;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--brown);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 30px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title span { color: var(--yellow); }
+
+  .hero-tagline {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    color: var(--orange);
+    margin-bottom: 2rem;
+    letter-spacing: 1px;
+  }
+
+  .hero-desc {
+    max-width: 560px; margin: 0 auto 2.5rem;
+    color: rgba(253,246,227,0.8);
+    font-size: 1.05rem; line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--orange);
+    color: #fff;
+    padding: 14px 34px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(232,101,26,0.4);
+  }
+  .btn-primary:hover { background: var(--yellow); color: var(--dark); transform: translateY(-2px); box-shadow: 0 6px 25px rgba(245,197,24,0.4); }
+
+  .btn-outline {
+    border: 2px solid var(--cream);
+    color: var(--cream);
+    padding: 14px 34px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { background: var(--cream); color: var(--brown); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    color: rgba(253,246,227,0.5); font-size: 0.75rem; letter-spacing: 2px;
+    text-transform: uppercase; text-align: center;
+  }
+  .hero-scroll::after {
+    content: '↓'; display: block; font-size: 1.3rem;
+    animation: bounce 2s infinite; margin-top: 4px;
+  }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+  /* ─── SECTION SHARED ─── */
+  section { padding: 90px 5%; }
+
+  .section-label {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; color: var(--dark); line-height: 1.2;
+    margin-bottom: 1.2rem;
+  }
+
+  .section-title span { color: var(--orange); }
+
+  .divider {
+    width: 60px; height: 4px;
+    background: linear-gradient(90deg, var(--yellow), var(--orange));
+    border-radius: 2px; margin-bottom: 2rem;
+  }
+
+  /* ─── STORY ─── */
+  #story {
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+
+  .story-visual {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .story-circle {
+    width: 340px; height: 340px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8rem;
+    box-shadow: 0 20px 60px rgba(232,101,26,0.3);
+    position: relative;
+  }
+
+  .story-badge-float {
+    position: absolute;
+    background: var(--brown); color: var(--yellow);
+    font-family: 'Dancing Script', cursive;
+    font-size: 1rem; padding: 8px 16px; border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+  .story-badge-float:nth-of-type(2) { top: 10px; right: -20px; }
+  .story-badge-float:nth-of-type(3) { bottom: 30px; left: -30px; }
+
+  .story-text p {
+    line-height: 1.8; color: #5a3d28;
+    font-size: 1.02rem; margin-bottom: 1rem;
+  }
+
+  .story-quote {
+    border-left: 4px solid var(--yellow);
+    padding: 1rem 1.5rem;
+    background: rgba(245,197,24,0.1);
+    border-radius: 0 8px 8px 0;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    color: var(--brown);
+    margin: 1.5rem 0;
+  }
+
+  /* ─── MENU / PACKAGES ─── */
+  #packages {
+    background: var(--warm-white);
+  }
+
+  .packages-intro { max-width: 600px; margin-bottom: 3rem; }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.8rem; margin-bottom: 3rem;
+  }
+
+  .pkg-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 2rem 1.8rem;
+    border: 2px solid transparent;
+    position: relative;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+  }
+  .pkg-card:hover { transform: translateY(-6px); box-shadow: 0 12px 35px rgba(0,0,0,0.12); }
+
+  .pkg-card.popular {
+    border-color: var(--orange);
+    background: linear-gradient(135deg, #fff8ef, #fff3e0);
+  }
+
+  .popular-tag {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--orange); color: #fff;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; padding: 5px 16px; border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .pkg-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+  .pkg-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; font-weight: 700;
+    color: var(--dark); margin-bottom: 0.3rem;
+  }
+
+  .pkg-tagline { font-size: 0.85rem; color: #a07050; margin-bottom: 1rem; font-style: italic; }
+
+  .pkg-price {
+    font-size: 1.6rem; font-weight: 900;
+    color: var(--orange); margin-bottom: 0.2rem;
+  }
+
+  .pkg-price span { font-size: 0.85rem; font-weight: 400; color: #a07050; }
+
+  .pkg-min { font-size: 0.8rem; color: #b08060; margin-bottom: 1.2rem; }
+
+  .pkg-features { list-style: none; margin-bottom: 1.5rem; }
+  .pkg-features li {
+    padding: 5px 0;
+    font-size: 0.9rem; color: #5a3d28;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .pkg-features li::before { content: '✅'; font-size: 0.8rem; flex-shrink: 0; margin-top: 2px; }
+
+  .pkg-btn {
+    display: block; text-align: center;
+    background: var(--brown); color: var(--cream);
+    padding: 11px 20px; border-radius: 30px;
+    text-decoration: none; font-weight: 700;
+    font-size: 0.88rem; letter-spacing: 1px;
+    transition: all 0.3s;
+  }
+  .pkg-btn:hover { background: var(--orange); transform: translateY(-1px); }
+  .pkg-card.popular .pkg-btn { background: var(--orange); }
+  .pkg-card.popular .pkg-btn:hover { background: var(--brown); }
+
+  /* ─── SPECIAL ITEMS ─── */
+  .specials-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .special-card {
+    background: var(--cream);
+    border-radius: 20px; padding: 2rem;
+    border-left: 5px solid var(--olive);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    transition: all 0.3s;
+  }
+  .special-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.12); }
+  .special-card.cup-card { border-left-color: var(--yellow); }
+  .special-card.fiesta-card { border-left-color: var(--orange); }
+  .special-card.lechon-card { border-left-color: var(--brown); }
+
+  .special-icon { font-size: 2.8rem; margin-bottom: 0.8rem; }
+  .special-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--dark); margin-bottom: 0.3rem;
+  }
+  .special-sub { font-size: 0.85rem; color: #a07050; font-style: italic; margin-bottom: 0.8rem; }
+  .special-desc { font-size: 0.9rem; color: #5a3d28; line-height: 1.7; margin-bottom: 1rem; }
+  .special-price {
+    font-size: 1.4rem; font-weight: 900; color: var(--olive);
+  }
+  .special-price span { font-size: 0.8rem; font-weight: 400; color: #a07050; }
+
+  .fiesta-includes { list-style: none; margin: 0.8rem 0; }
+  .fiesta-includes li {
+    font-size: 0.9rem; color: #5a3d28; padding: 4px 0;
+  }
+
+  /* ─── ADVOCACY ─── */
+  #advocacy {
+    background: linear-gradient(135deg, var(--olive) 0%, #3d4a15 100%);
+    color: var(--cream);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+
+  #advocacy::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at center, rgba(245,197,24,0.1) 0%, transparent 70%);
+  }
+
+  #advocacy .section-label { color: var(--yellow); }
+  #advocacy .section-title { color: var(--cream); }
+  #advocacy .divider { margin: 0 auto 2rem; }
+
+  .advocacy-content {
+    max-width: 700px; margin: 0 auto; position: relative; z-index: 2;
+  }
+
+  .advocacy-content p {
+    font-size: 1.1rem; line-height: 1.8;
+    color: rgba(253,246,227,0.85);
+    margin-bottom: 1.5rem;
+  }
+
+  .advocacy-heart {
+    font-size: 5rem; margin-bottom: 1.5rem;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100%{transform:scale(1)} 50%{transform:scale(1.1)}
+  }
+
+  .advocacy-quote {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem; color: var(--yellow);
+    margin: 1.5rem 0;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start;
+  }
+
+  .contact-info { }
+  .contact-info p {
+    font-size: 1rem; line-height: 1.8;
+    color: #5a3d28; margin-bottom: 1.5rem;
+  }
+
+  .contact-items { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    background: white; padding: 1rem 1.2rem; border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .contact-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+
+  .contact-item-text { }
+  .contact-item-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); }
+  .contact-item-val { font-size: 0.95rem; color: var(--dark); font-weight: 700; margin-top: 2px; }
+  .contact-item-val a { color: var(--dark); text-decoration: none; }
+  .contact-item-val a:hover { color: var(--orange); }
+
+  /* FORM */
+  .contact-form {
+    background: white; padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+  }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block; font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    color: var(--brown); margin-bottom: 6px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: 11px 14px;
+    border: 1.5px solid #e8d8c8; border-radius: 10px;
+    font-family: 'Lato', sans-serif; font-size: 0.95rem;
+    color: var(--dark); background: #fdfaf6;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--orange); }
+
+  .form-group textarea { resize: vertical; min-height: 110px; }
+
+  .btn-submit {
+    width: 100%; padding: 14px;
+    background: linear-gradient(135deg, var(--orange), var(--brown));
+    color: #fff; border: none; border-radius: 40px;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem; font-weight: 700; letter-spacing: 1px;
+    cursor: pointer; transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(232,101,26,0.35);
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(232,101,26,0.45); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark);
+    color: rgba(253,246,227,0.7);
+    text-align: center; padding: 3rem 5%;
+  }
+
+  .footer-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem; color: var(--yellow);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-tagline {
+    font-style: italic; color: var(--orange);
+    margin-bottom: 1.5rem; font-size: 1rem;
+  }
+
+  .footer-links { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .footer-links a { color: rgba(253,246,227,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--yellow); }
+
+  .footer-copy { font-size: 0.78rem; color: rgba(253,246,227,0.35); }
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width: 900px) {
+    #story { grid-template-columns: 1fr; gap: 2.5rem; }
+    .story-visual { order: -1; }
+    .story-circle { width: 250px; height: 250px; font-size: 6rem; }
+    #contact { grid-template-columns: 1fr; }
+  }
+
+  @media(max-width: 700px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 68px; left: 0; width: 100%; background: var(--brown); padding: 1rem 5%; gap: 1rem; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .form-row { grid-template-columns: 1fr; }
+    section { padding: 60px 5%; }
+  }
+
+  /* ─── FLAME DIVIDER ─── */
+  .flame-divider {
+    text-align: center; font-size: 2rem; letter-spacing: 6px;
+    padding: 1rem; color: var(--orange); opacity: 0.5;
+  }
+
+  /* ─── SECTION BG VARIANTS ─── */
+  .bg-dark-warm {
+    background: linear-gradient(135deg, var(--dark), #3d1c08);
+    color: var(--cream);
+  }
+  .bg-dark-warm .section-title { color: var(--cream); }
+  .bg-dark-warm .section-label { color: var(--yellow); }
+
+</style>
+</head>
+<body>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav>
+  <a class="nav-logo" href="#home">Nagdilaab Bites 🔥</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#specials">Specials</a></li>
+    <li><a href="#advocacy">Advocacy</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="home">
+  <div class="hero-bg-pattern"></div>
+  <span class="floating-emoji">🍱</span>
+  <span class="floating-emoji">🔥</span>
+  <span class="floating-emoji">🍚</span>
+  <span class="floating-emoji">🎉</span>
+
+  <div class="hero-content">
+    <div class="hero-badge">🔥 Cebu's Beloved Bento</div>
+    <h1 class="hero-title">Nagdilaab<br><span>Bites</span></h1>
+    <p class="hero-tagline">Flavor without the price tag.</p>
+    <p class="hero-desc">
+      Born from a burning passion for Filipino cooking, we bring you the authentic taste of home — in every bento box, for every occasion, at a price everyone deserves.
+    </p>
+    <div class="hero-btns">
+      <a href="#packages" class="btn-primary">See Our Packages</a>
+      <a href="#contact" class="btn-outline">Book an Event</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">Scroll to explore</div>
+</section>
+
+<!-- ══════════════ STORY ══════════════ -->
+<section id="story">
+  <div class="story-visual">
+    <div class="story-circle">🔥</div>
+    <div class="story-badge-float">Born in Cebu 🌴</div>
+    <div class="story-badge-float">Luto with Love 💛</div>
+  </div>
+
+  <div class="story-text">
+    <span class="section-label">Our Story</span>
+    <h2 class="section-title">What Does <span>Nagdilaab</span> Mean?</h2>
+    <div class="divider"></div>
+
+    <div class="story-quote">"Nagdilaab" — a Bisaya word meaning "burning".</div>
+
+    <p>
+      It started as a dream — a burning passion for cooking that had to find its way out. Nagdilaab Bites was born from that fire: the desire to share the love of Filipino food with everyone, without breaking the bank.
+    </p>
+    <p>
+      We don't do catering events. We specialize in beautifully packed <strong>bento boxes</strong> — easy to carry, easy to distribute, and full of heart. Whether it's for kids, adults, or seniors, there's a box for everyone.
+    </p>
+    <p>
+      We also offer <strong>Food in a Cup</strong> — your choice of ulam paired with rice, simple and satisfying. And for bigger celebrations, our <strong>Fiesta sa Kahon</strong> pizza-box feasts bring the whole family together.
+    </p>
+    <p>
+      This is more than a business — it's a dream fueled by passion, community, and the flavors of home. 🇵🇭
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════ PACKAGES ══════════════ -->
+<section id="packages">
+  <div class="packages-intro">
+    <span class="section-label">Bento Packages</span>
+    <h2 class="section-title">Perfect for Every <span>Celebration</span></h2>
+    <div class="divider"></div>
+    <p style="color:#5a3d28; line-height:1.7;">
+      From intimate birthday parties to grand family gatherings — we have a bento package crafted just for your special occasion. All packages are available for bookings and events.
+    </p>
+  </div>
+
+  <div class="packages-grid">
+
+    <!-- Fiesta Starter -->
+    <div class="pkg-card">
+      <div class="pkg-icon">🍱</div>
+      <h3 class="pkg-name">Fiesta Starter</h3>
+      <p class="pkg-tagline">Perfect for intimate gatherings and small celebrations.</p>
+      <div class="pkg-price">₱130 <span>/ per bento box</span></div>
+      <div class="pkg-min">Min. order: 20 bento boxes</div>
+      <ul class="pkg-features">
+        <li>2 main dishes (your choice)</li>
+        <li>Rice of your choice</li>
+        <li>Free drinks included</li>
+        <li>Ideal for birthdays & small events</li>
+      </ul>
+      <a href="#contact" class="pkg-btn">Book This Package</a>
+    </div>
+
+    <!-- Handaan -->
+    <div class="pkg-card popular">
+      <div class="popular-tag">⭐ Most Popular</div>
+      <div class="pkg-icon">🎊</div>
+      <h3 class="pkg-name">Handaan Package</h3>
+      <p class="pkg-tagline">The full Filipino fiesta experience — our best-seller!</p>
+      <div class="pkg-price">₱200 <span>/ per bento</span></div>
+      <div class="pkg-min">Min. order: 35 bento boxes</div>
+      <ul class="pkg-features">
+        <li>3 main dishes (your choice)</li>
+        <li>Rice included</li>
+        <li>Dessert included</li>
+        <li>Free drinks included</li>
+        <li>Great for reunions & celebrations</li>
+      </ul>
+      <a href="#contact" class="pkg-btn">Book This Package</a>
+    </div>
+
+    <!-- Grand Salu-Salo -->
+    <div class="pkg-card">
+      <div class="pkg-icon">👑</div>
+      <h3 class="pkg-name">Grand Salu-Salo</h3>
+      <p class="pkg-tagline">The ultimate celebration box — go all out!</p>
+      <div class="pkg-price">₱250 <span>/ per bento</span></div>
+      <div class="pkg-min">Min. order: 50 bento boxes</div>
+      <ul class="pkg-features">
+        <li>4 main dishes (your choice)</li>
+        <li>Lechon included — 100g per box</li>
+        <li>Rice of your choice</li>
+        <li>Dessert included</li>
+        <li>Free drinks included</li>
+      </ul>
+      <a href="#contact" class="pkg-btn">Book This Package</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ SPECIALS ══════════════ -->
+<section id="specials" class="bg-dark-warm">
+  <span class="section-label">Special Offerings</span>
+  <h2 class="section-title">More Ways to <span style="color:var(--yellow)">Enjoy</span></h2>
+  <div class="divider"></div>
+
+  <div class="specials-grid">
+
+    <!-- Food in a Cup -->
+    <div class="special-card cup-card">
+      <div class="special-icon">🍵</div>
+      <h3 class="special-name">Food in a Cup</h3>
+      <p class="special-sub">Your ulam, your choice.</p>
+      <p class="special-desc">
+        Choose any ulam you want paired with rice — served in a convenient cup. Budget-friendly, filling, and perfect for everyday cravings or quick event orders.
+      </p>
+      <div class="special-price">₱65 <span>/ cup</span></div>
+      <br/>
+      <a href="#contact" class="pkg-btn" style="display:inline-block; margin-top:0.8rem;">Order Now</a>
+    </div>
+
+    <!-- Fiesta sa Kahon -->
+    <div class="special-card fiesta-card">
+      <div class="special-icon">🍕</div>
+      <h3 class="special-name">Fiesta sa Kahon</h3>
+      <p class="special-sub">The Filipino Feast in a Pizza Box!</p>
+      <p class="special-desc">
+        The ultimate all-in-one Filipino feast packed in a fun, convenient 16-inch pizza box! Choose four of your favorite Pinoy classics — perfectly portioned for sharing. Ideal for family gatherings, office parties, or surprise <em>padalas</em>!
+      </p>
+      <ul class="fiesta-includes">
+        <li>✅ Your choice of 4 Filipino dishes</li>
+        <li>✅ FREE rice — good for 6–10 people</li>
+        <li>✅ FREE 4 carrot cupcakes for dessert</li>
+        <li>✅ Packed in an eco-friendly pizza-style box</li>
+      </ul>
+      <a href="#contact" class="pkg-btn" style="display:inline-block; margin-top:0.8rem;">Inquire Now</a>
+    </div>
+
+    <!-- Lechon Belly Roll -->
+    <div class="special-card lechon-card">
+      <div class="special-icon">🥩</div>
+      <h3 class="special-name">Lechon Belly Roll</h3>
+      <p class="special-sub">Á la carte — the crown jewel!</p>
+      <p class="special-desc">
+        Crispy, juicy, and absolutely irresistible. Our Lechon Belly Roll is available á la carte — perfect as an add-on or standalone order for any celebration.
+      </p>
+      <div class="special-price">₱2,500 <span>/ 3kg</span></div>
+      <br/>
+      <a href="#contact" class="pkg-btn" style="display:inline-block; margin-top:0.8rem;">Order Now</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ ADVOCACY ══════════════ -->
+<section id="advocacy">
+  <div class="advocacy-content">
+    <div class="advocacy-heart">🤝</div>
+    <span class="section-label">Our Heart</span>
+    <h2 class="section-title">Giving Back to the <span style="color:var(--yellow)">Community</span></h2>
+    <div class="divider"></div>
+
+    <div class="advocacy-quote">"Because everyone deserves a good meal."</div>
+
+    <p>
+      Nagdilaab Bites is more than a food business — it's a mission. We dream of a monthly community outreach where we give away free bento boxes to anyone in need, no questions asked.
+    </p>
+    <p>
+      The same burning passion that drives our cooking drives our desire to give back. Because flavor should have no price tag when it comes to feeding our community with love.
+    </p>
+    <p>
+      This is just the beginning. As Nagdilaab Bites grows, so does our heart for the people of Dumanjug, Cebu and beyond. 🌺
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<section id="contact">
+
+  <div class="contact-info">
+    <span class="section-label">Get in Touch</span>
+    <h2 class="section-title">Let's Talk <span>Food</span></h2>
+    <div class="divider"></div>
+    <p>
+      Have questions about our packages, custom orders, or just want to say hi? We'd love to hear from you. We typically respond within 24 hours. 💛
+    </p>
+
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Phone</div>
+          <div class="contact-item-val"><a href="tel:+639953523584">+63 995 352 3584</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-val"><a href="mailto:nagdilaab.bites@gmail.com">nagdilaab.bites@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Facebook / Instagram</div>
+          <div class="contact-item-val">@nagdilaab-bites</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Address</div>
+          <div class="contact-item-val">Tapon, Dumanjug, Cebu, Philippines</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="contact-form">
+    <h3 class="form-title">Send Us a Message</h3>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Juan dela Cruz"/>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="juan@email.com"/>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Subject</label>
+      <input type="text" placeholder="Package inquiry, custom order, etc."/>
+    </div>
+
+    <div class="form-group">
+      <label>Pickup or Delivery?</label>
+      <select>
+        <option value="">-- Select --</option>
+        <option>Pickup</option>
+        <option>Delivery</option>
+        <option>Not sure yet</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Package of Interest</label>
+      <select>
+        <option value="">-- Select a Package --</option>
+        <option>Fiesta Starter (₱130/box · min. 20)</option>
+        <option>Handaan Package (₱200/box · min. 35)</option>
+        <option>Grand Salu-Salo (₱250/box · min. 50)</option>
+        <option>Food in a Cup (₱65/cup)</option>
+        <option>Fiesta sa Kahon (16" pizza box feast)</option>
+        <option>Lechon Belly Roll (₱2,500/3kg)</option>
+        <option>Custom / Other</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Tell us what you need — event details, number of guests, date, special requests..."></textarea>
+    </div>
+
+    <button class="btn-submit" onclick="handleSubmit()">🔥 Send Message</button>
+    <div id="form-msg" style="margin-top:1rem; font-size:0.9rem; text-align:center; color:var(--olive); display:none;">
+      ✅ Message sent! We'll get back to you within 24 hours. Salamat! 💛
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-logo">Nagdilaab Bites 🔥</div>
+  <div class="footer-tagline">Flavor without the price tag.</div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#story">Our Story</a>
+    <a href="#packages">Packages</a>
+    <a href="#specials">Specials</a>
+    <a href="#advocacy">Advocacy</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">
+    © 2025 Nagdilaab Bites · Tapon, Dumanjug, Cebu, Philippines · Made with 🔥 and 💛
+  </div>
+</footer>
+
+<script>
+  function toggleNav() {
+    const links = document.getElementById('navLinks');
+    links.classList.toggle('open');
+  }
+
+  // Close nav on link click (mobile)
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  function handleSubmit() {
+    const msg = document.getElementById('form-msg');
+    msg.style.display = 'block';
+    setTimeout(() => { msg.style.display = 'none'; }, 5000);
+  }
+
+  // Scroll-based nav shadow
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if(window.scrollY > 60) {
+      nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.4)';
+    } else {
+      nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.3)';
+    }
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.pkg-card, .special-card, .contact-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
